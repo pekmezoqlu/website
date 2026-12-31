@@ -172,7 +172,7 @@ export default function Teklif() {
                         type="text"
                         value={form.marka}
                         onChange={(e) => setForm({ ...form, marka: e.target.value })}
-                        placeholder="Başak, John Deere..."
+                        placeholder="Örn. Başak"
                         className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
                       />
                     </div>
@@ -183,7 +183,7 @@ export default function Teklif() {
                         type="text"
                         value={form.model}
                         onChange={(e) => setForm({ ...form, model: e.target.value })}
-                        placeholder="2055, 5615..."
+                        placeholder="Örn. 2055"
                         className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
                       />
                     </div>

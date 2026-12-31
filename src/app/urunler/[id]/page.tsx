@@ -76,7 +76,7 @@ export default async function UrunDetay({ params }: Props) {
     { label: "Kuyruk Mili",          value: urun.kuyrukMili },
     { label: "Kaldırma Kapasitesi",  value: urun.kaldirmaKapasitesi },
     { label: "Araç Durumu",          value: urun.durum },
-  ];
+  ].filter((satir) => satir.value !== "-");
 
   return (
     <div className="bg-gray-100 min-h-screen">

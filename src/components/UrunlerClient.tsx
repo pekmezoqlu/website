@@ -125,7 +125,9 @@ export default function UrunlerClient() {
         case "yeni-eklenen":  return b.id - a.id;
         case "en-yeni":       return yilKarsilastir(a, b, "yeni");
         case "en-eski":       return yilKarsilastir(a, b, "eski");
-        default:              return 0;
+        // Varsayılan da yeni eklenen ilanları üste alır; aksi halde
+        // katalog dizisinin sonuna eklenen ilanlar listenin en altında kalıyordu.
+        default:              return b.id - a.id;
       }
     });
   }, [filters, siralama]);
@@ -397,7 +399,7 @@ export default function UrunlerClient() {
                           { label: "Vites", value: urun.vites },
                           { label: "Kuyruk Mili", value: urun.kuyrukMili },
                           { label: "Kaldırma Kapasitesi", value: urun.kaldirmaKapasitesi },
-                        ].map((item) => (
+                        ].filter((item) => item.value !== "-").map((item) => (
                           <div key={item.label} className="flex justify-between items-center text-xs border-b border-gray-50 pb-1.5">
                             <span className="text-gray-400 font-medium">{item.label}</span>
                             <span className="font-semibold text-gray-800">{item.value}</span>

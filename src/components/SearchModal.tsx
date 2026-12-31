@@ -4,20 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { urunler } from "@/lib/urunler";
+import { urunAramaEslesir } from "@/lib/arama";
 
 export default function SearchModal({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
-  const results = query.trim().length === 0 ? [] : urunler.filter((u) => {
-    const q = query.toLowerCase();
-    return (
-      u.marka.toLowerCase().includes(q) ||
-      u.model.toLowerCase().includes(q) ||
-      `${u.marka} ${u.model}`.toLowerCase().includes(q)
-    );
-  });
+  // En son eklenen ilanlar üstte görünsün.
+  const results = query.trim().length === 0 ? [] : urunler
+    .filter((u) => urunAramaEslesir(u, query))
+    .sort((a, b) => b.id - a.id);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -84,7 +81,7 @@ export default function SearchModal({ onClose }: { onClose: () => void }) {
                         {u.marka} {u.model}
                       </p>
                       <p className="text-xs text-gray-400">
-                        {u.modelYili} • {u.guc !== "-" ? u.guc : ""} {u.durum}
+                        {[u.modelYili, u.guc, u.durum].filter((v) => v !== "-").join(" • ")}
                       </p>
                     </div>
                     <svg className="w-4 h-4 text-gray-300 ml-auto shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

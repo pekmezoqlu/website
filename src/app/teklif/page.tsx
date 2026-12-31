@@ -196,7 +196,7 @@ export default function Teklif() {
                         required
                         type="number"
                         min="1950"
-                        max="2026"
+                        max={new Date().getFullYear() + 1}
                         value={form.yil}
                         onChange={(e) => setForm({ ...form, yil: e.target.value })}
                         placeholder="2018"

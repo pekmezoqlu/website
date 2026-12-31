@@ -3,6 +3,7 @@ import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
 import StatsBar from "@/components/StatsBar";
 import { urunWhatsappLink } from "@/lib/whatsapp";
+import { urunler } from "@/lib/urunler";
 
 const ozellikler = [
   {
@@ -44,41 +45,21 @@ const ozellikler = [
   },
 ];
 
-const onecikarilan = [
-  {
-    id: 7,
-    marka: "New Holland",
-    model: "TD5.100",
-    modelYili: "2022",
-    ad: "New Holland TD5.100",
-    kategori: "2. El Traktör",
-    detay: "100 HP • 768 Saat • 2022",
-    foto: "/tractors/nh-td5100-12.webp",
-    renk: "bg-blue-50",
-  },
-  {
-    id: 5,
-    marka: "Massey Ferguson",
-    model: "5430",
-    modelYili: "2012",
-    ad: "Massey Ferguson 5430",
-    kategori: "2. El Traktör",
-    detay: "92 HP • 6.000 Saat • 2012",
-    foto: "/tractors/mf5430-1.webp",
-    renk: "bg-orange-50",
-  },
-  {
-    id: 88,
-    marka: "Erkunt",
-    model: "Nimet 75 Lüks",
-    modelYili: "2021",
-    ad: "Erkunt Nimet 75 Lüks",
-    kategori: "2. El Traktör",
-    detay: "75 HP • 4x4 • 2021",
-    foto: "/tractors/erkunt-nimet75luks-1.webp",
-    renk: "bg-teal-50",
-  },
-];
+// Veriler katalogdan okunur; ilan satılıp listeden çıkarılınca burada da
+// kendiliğinden kaybolur (elle kopyalanan veri kırık link bırakıyordu).
+const ONE_CIKAN_IDLER = [7, 5, 88];
+const onecikarilan = ONE_CIKAN_IDLER
+  .map((id) => urunler.find((u) => u.id === id))
+  .filter((u) => u !== undefined)
+  .map((u) => ({
+    ...u,
+    ad: `${u.marka} ${u.model}`,
+    kategori: u.durum === "Sıfır" ? "Sıfır Traktör" : "2. El Traktör",
+    detay: [u.guc, u.saat !== "-" ? u.saat.replace("saat", "Saat") : u.badge || "-", u.modelYili]
+      .filter((v) => v && v !== "-")
+      .join(" • "),
+    foto: u.fotolar[0],
+  }));
 
 export default function Home() {
   return (

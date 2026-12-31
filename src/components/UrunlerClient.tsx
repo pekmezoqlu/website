@@ -7,31 +7,9 @@ import { urunler } from "@/lib/urunler";
 import { urunWhatsappLink } from "@/lib/whatsapp";
 import FadeIn from "@/components/FadeIn";
 
-const markaListesi = [
-  "Başak",
-  "Captain",
-  "Case",
-  "Deutz-Fahr",
-  "Enter",
-  "Erkunt",
-  "Fendt",
-  "Fiat",
-  "Ford",
-  "Hattat",
-  "IMT",
-  "John Deere",
-  "Kioti",
-  "Kubota",
-  "Landini",
-  "Massey Ferguson",
-  "New Holland",
-  "Same",
-  "Steyr",
-  "Taral",
-  "Tümosan",
-  "Universal",
-  "Valtra",
-];
+// Elle tutulan liste ilanı kalmayan markaları (ör. Kioti) filtrede boş seçenek
+// olarak bırakıyordu; katalogdan üretmek her zaman güncel tutar.
+const markaListesi = [...new Set(urunler.map((u) => u.marka))].sort((a, b) => a.localeCompare(b, "tr"));
 
 const gecerliYillar = urunler.map((u) => Number(u.modelYili)).filter((y) => !Number.isNaN(y));
 const MIN_YIL = Math.min(...gecerliYillar);

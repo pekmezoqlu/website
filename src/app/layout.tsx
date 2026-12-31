@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Pekmezoğlu Motorlu Araçlar",
   },
   description:
-    "Eskişehir'de traktör satışı ve servisi. Sıfır ve ikinci el traktör alım & satım, servis ve yedek parça. 1973'den beri güvenilir hizmet.",
+    "Eskişehir'de traktör satışı ve servisi. Sıfır ve ikinci el traktör alım & satım, servis ve yedek parça. 1973'ten beri güvenilir hizmet.",
   keywords: ["traktör", "Eskişehir traktör", "ikinci el traktör", "sıfır traktör", "Pekmezoğlu"],
   icons: {
     icon: [

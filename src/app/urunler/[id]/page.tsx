@@ -70,7 +70,7 @@ export default async function UrunDetay({ params }: Props) {
     { label: "Marka",                value: urun.marka },
     { label: "Model",                value: urun.model },
     { label: "Yıl",                  value: urun.modelYili },
-    { label: "Motor Gücü (HP)",      value: urun.guc },
+    { label: "Motor Gücü",           value: urun.guc },
     { label: "Çalışma Saati",        value: urun.saat },
     { label: "Vites",                value: urun.vites },
     { label: "Kuyruk Mili",          value: urun.kuyrukMili },

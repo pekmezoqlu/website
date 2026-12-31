@@ -14,6 +14,8 @@ export type Urun = {
   badge: string;
   fotolar: string[];
   fiyat?: number;
+  // Belirtilmezse traktör kabul edilir; WhatsApp mesajındaki ifadeyi belirler.
+  tur?: "traktor" | "arac";
 };
 
 // modelYili veya guc "-" (bilinmiyor) olduğunda "- model X — -, Sıfır" gibi
@@ -1885,6 +1887,15 @@ export const urunler: Urun[] = [
     badge: "",
     fotolar: [
       "/tractors/basak-2075s-2021-1.webp",
+      "/tractors/basak-2075s-2021-2.webp",
+      "/tractors/basak-2075s-2021-3.webp",
+      "/tractors/basak-2075s-2021-4.webp",
+      "/tractors/basak-2075s-2021-5.webp",
+      "/tractors/basak-2075s-2021-6.webp",
+      "/tractors/basak-2075s-2021-7.webp",
+      "/tractors/basak-2075s-2021-8.webp",
+      "/tractors/basak-2075s-2021-9.webp",
+      "/tractors/basak-2075s-2021-10.webp",
     ],
   },
   {
@@ -1903,6 +1914,14 @@ export const urunler: Urun[] = [
     badge: "",
     fotolar: [
       "/tractors/basak-2090-2018-1.webp",
+      "/tractors/basak-2090-2018-2.webp",
+      "/tractors/basak-2090-2018-3.webp",
+      "/tractors/basak-2090-2018-4.webp",
+      "/tractors/basak-2090-2018-5.webp",
+      "/tractors/basak-2090-2018-6.webp",
+      "/tractors/basak-2090-2018-7.webp",
+      "/tractors/basak-2090-2018-8.webp",
+      "/tractors/basak-2090-2018-9.webp",
     ],
   },
   {
@@ -1921,6 +1940,15 @@ export const urunler: Urun[] = [
     badge: "",
     fotolar: [
       "/tractors/nh-tl100a-2008-1.webp",
+      "/tractors/nh-tl100a-2008-2.webp",
+      "/tractors/nh-tl100a-2008-3.webp",
+      "/tractors/nh-tl100a-2008-4.webp",
+      "/tractors/nh-tl100a-2008-5.webp",
+      "/tractors/nh-tl100a-2008-6.webp",
+      "/tractors/nh-tl100a-2008-7.webp",
+      "/tractors/nh-tl100a-2008-8.webp",
+      "/tractors/nh-tl100a-2008-9.webp",
+      "/tractors/nh-tl100a-2008-10.webp",
     ],
   },
   {
@@ -1939,6 +1967,13 @@ export const urunler: Urun[] = [
     badge: "4x4",
     fotolar: [
       "/tractors/universal-683dt-1.webp",
+      "/tractors/universal-683dt-2.webp",
+      "/tractors/universal-683dt-3.webp",
+      "/tractors/universal-683dt-4.webp",
+      "/tractors/universal-683dt-5.webp",
+      "/tractors/universal-683dt-6.webp",
+      "/tractors/universal-683dt-7.webp",
+      "/tractors/universal-683dt-8.webp",
     ],
   },
   {
@@ -1957,6 +1992,12 @@ export const urunler: Urun[] = [
     badge: "4x4",
     fotolar: [
       "/tractors/fiat-640-1976-1.webp",
+      "/tractors/fiat-640-1976-2.webp",
+      "/tractors/fiat-640-1976-3.webp",
+      "/tractors/fiat-640-1976-4.webp",
+      "/tractors/fiat-640-1976-5.webp",
+      "/tractors/fiat-640-1976-6.webp",
+      "/tractors/fiat-640-1976-7.webp",
     ],
   },
   {
@@ -1975,6 +2016,64 @@ export const urunler: Urun[] = [
     badge: "",
     fotolar: [
       "/tractors/universal-550-1993-1.webp",
+      "/tractors/universal-550-1993-2.webp",
+      "/tractors/universal-550-1993-3.webp",
+      "/tractors/universal-550-1993-4.webp",
+      "/tractors/universal-550-1993-5.webp",
+      "/tractors/universal-550-1993-6.webp",
+      "/tractors/universal-550-1993-7.webp",
+    ],
+  },
+  {
+    id: 100,
+    marka: "Fiat",
+    model: "Fiorino 1.4",
+    modelYili: "2024",
+    guc: "53,3 kW (72,5 PS)",
+    saat: "-",
+    vites: "Manuel",
+    kuyrukMili: "-",
+    kaldirmaKapasitesi: "-",
+    durum: "2. El",
+    renk: "bg-stone-50",
+    textColor: "text-stone-700",
+    badge: "Benzin + LPG",
+    tur: "arac",
+    fotolar: [
+      "/tractors/fiat-fiorino-2024-1.webp",
+      "/tractors/fiat-fiorino-2024-2.webp",
+      "/tractors/fiat-fiorino-2024-3.webp",
+      "/tractors/fiat-fiorino-2024-4.webp",
+      "/tractors/fiat-fiorino-2024-5.webp",
+      "/tractors/fiat-fiorino-2024-6.webp",
+      "/tractors/fiat-fiorino-2024-7.webp",
+      "/tractors/fiat-fiorino-2024-8.webp",
+      "/tractors/fiat-fiorino-2024-9.webp",
+      "/tractors/fiat-fiorino-2024-10.webp",
+      "/tractors/fiat-fiorino-2024-11.webp",
+      "/tractors/fiat-fiorino-2024-12.webp",
+    ],
+  },
+  {
+    id: 101,
+    marka: "Universal",
+    model: "445 S",
+    modelYili: "-",
+    guc: "-",
+    saat: "-",
+    vites: "-",
+    kuyrukMili: "-",
+    kaldirmaKapasitesi: "-",
+    durum: "2. El",
+    renk: "bg-violet-50",
+    textColor: "text-violet-700",
+    badge: "",
+    fotolar: [
+      "/tractors/universal-445s-1.webp",
+      "/tractors/universal-445s-2.webp",
+      "/tractors/universal-445s-3.webp",
+      "/tractors/universal-445s-4.webp",
+      "/tractors/universal-445s-5.webp",
     ],
   },
 ];

@@ -25,6 +25,13 @@ describe("urunWhatsappLink", () => {
     expect(mesaj).toContain("Merhaba, Fiat 480 traktörünüzün");
   });
 
+  it("traktör olmayan ilanda 'aracınızın' der", () => {
+    const mesaj = decodeURIComponent(
+      urunWhatsappLink({ id: 100, marka: "Fiat", model: "Fiorino 1.4", modelYili: "2024", tur: "arac" }).split("text=")[1]
+    );
+    expect(mesaj).toContain("Merhaba, 2024 Fiat Fiorino 1.4 aracınızın");
+  });
+
   it("özel karakterleri URL-encode eder", () => {
     const link = urunWhatsappLink(urun);
     expect(link).not.toContain(" ");
